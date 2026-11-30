@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LokalCiparay - Direktori Bisnis & UMKM Ciparay Bandung</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-emerald: #0f766e;
+      --dark-emerald: #115e59;
+      --accent-amber: #f59e0b;
+      --bg-soft: #f8fafc;
+    }
+    body {
+      background-color: var(--bg-soft);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    .navbar-custom {
+      background-color: var(--primary-emerald);
+    }
+    .hero-section {
+      background: linear-gradient(135deg, #0f766e 0%, #134e4a 100%);
+      color: white;
+      padding: 4.5rem 0;
+    }
+    .card-umkm {
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card-umkm:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(15, 118, 110, 0.12);
+    }
+    .card-umkm img {
+      height: 190px;
+      object-fit: cover;
+    }
+    .btn-emerald {
+      background-color: var(--primary-emerald);
+      color: white;
+      border: none;
+    }
+    .btn-emerald:hover {
+      background-color: var(--dark-emerald);
+      color: white;
+    }
+    .filter-btn.active {
+      background-color: var(--primary-emerald);
+      color: white;
+      border-color: var(--primary-emerald);
+    }
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-shop-window fs-4 text-warning"></i>
+        <span>LokalCiparay</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link active" href="index.html">Beranda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#katalog-umkm">Direktori UMKM</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#tentang-kami">Tentang Kami</a>
+          </li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-light btn-sm px-3">Masuk</a>
+          <a href="register.html" class="btn btn-warning btn-sm fw-semibold px-3">Daftar UMKM</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-warning text-dark mb-3 px-3 py-2 rounded-pill fw-semibold">
+            <i class="bi bi-geo-alt-fill me-1"></i> Kawasan Ciparay & Bandung Selatan
+          </span>
+          <h1 class="display-5 fw-bold mb-3">Temukan & Dukung Usaha Lokal Terbaik di Sekitarmu</h1>
+          <p class="lead text-light opacity-90 mb-4">
+            Direktori digital yang menghubungkan warga Ciparay dan Bandung dengan pelaku UMKM kuliner, jasa profesional, dan toko lokal terpercaya lengkap dengan kontak serta lokasi.
+          </p>
+          <!-- Search Bar -->
+          <div class="bg-white p-2 rounded-3 shadow d-flex gap-2">
+            <div class="input-group">
+              <span class="input-group-text bg-transparent border-0 text-muted">
+                <i class="bi bi-search"></i>
+              </span>
+              <input type="text" id="searchInput" class="form-control border-0 shadow-none" placeholder="Cari kuliner, bengkel, toko, atau lokasi (misal: Ciparay)...">
+            </div>
+            <a href="#katalog-umkm" class="btn btn-emerald px-4 fw-semibold">Cari</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center d-none d-lg-block">
+          <div class="bg-white bg-opacity-10 p-4 rounded-4 border border-light border-opacity-25">
+            <div class="row g-3 text-start">
+              <div class="col-6">
+                <div class="bg-white text-dark p-3 rounded-3 shadow-sm">
+                  <h3 class="fw-bold text-success mb-0">50+</h3>
+                  <small class="text-muted">UMKM Terdaftar</small>
+                </div>
+              </div>
+              <div class="col-6">
+                <div class="bg-white text-dark p-3 rounded-3 shadow-sm">
+                  <h3 class="fw-bold text-warning mb-0">3</h3>
+                  <small class="text-muted">Kategori Utama</small>
+                </div>
+              </div>
+              <div class="col-12">
+                <div class="bg-white text-dark p-3 rounded-3 shadow-sm d-flex align-items-center gap-3">
+                  <i class="bi bi-whatsapp fs-2 text-success"></i>
+                  <div>
+                    <div class="fw-bold">Kontak Langsung Pemilik</div>
+                    <small class="text-muted">Tanpa perantara, langsung terhubung via WhatsApp & Maps</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tentang Platform / Perusahaan -->
+  <section id="tentang-kami" class="py-5 bg-white border-bottom">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6">
+          <h6 class="text-uppercase fw-bold text-success mb-2">Tentang LokalCiparay</h6>
+          <h2 class="fw-bold mb-3">Wadah Digitalisasi Ekonomi Warga Ciparay & Bandung</h2>
+          <p class="text-muted">
+            <strong>LokalCiparay</strong> adalah platform informasi dan direktori bisnis lokal yang dibangun untuk membantu pelaku usaha mikro, kecil, dan menengah (UMKM) agar lebih mudah ditemukan lewat pencarian online.
+          </p>
+          <p class="text-muted mb-0">
+            Setiap profil usaha menampilkan rincian layanan, jam operasional, alamat lengkap, serta tombol kontak langsung sehingga pelanggan dapat bertransaksi dengan cepat dan aman.
+          </p>
+        </div>
+        <div class="col-md-6">
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 bg-light h-100">
+                <i class="bi bi-search-heart fs-3 text-success mb-2 d-block"></i>
+                <h6 class="fw-bold">Mudah Ditemukan</h6>
+                <p class="small text-muted mb-0">Pencarian cepat berdasarkan nama usaha, layanan, atau kecamatan sekitar.</p>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 rounded-3 bg-light h-100">
+                <i class="bi bi-geo-alt fs-3 text-success mb-2 d-block"></i>
+                <h6 class="fw-bold">Lokasi & Kontak Jelas</h6>
+                <p class="small text-muted mb-0">Dilengkapi alamat akurat, jam buka, dan tautan WhatsApp langsung.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog UMKM -->
+  <section id="katalog-umkm" class="py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+          <h2 class="fw-bold mb-1">Direktori UMKM Unggulan</h2>
+          <p class="text-muted mb-0">Pilih salah satu usaha di bawah untuk melihat profil lengkap, layanan, dan kontaknya.</p>
+        </div>
+        <!-- Filter Kategori -->
+        <div class="btn-group flex-wrap" role="group">
+          <button type="button" class="btn btn-outline-secondary filter-btn active" data-kategori="Semua">Semua</button>
+          <button type="button" class="btn btn-outline-secondary filter-btn" data-kategori="Kuliner">Kuliner</button>
+          <button type="button" class="btn btn-outline-secondary filter-btn" data-kategori="Jasa">Jasa</button>
+          <button type="button" class="btn btn-outline-secondary filter-btn" data-kategori="Toko Lokal">Toko Lokal</button>
+        </div>
+      </div>
+
+      <!-- Grid Kartu UMKM -->
+      <div class="row g-4" id="umkmContainer">
+        <!-- Diisi otomatis oleh JavaScript dari assets/data.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Wajib Sesuai Format Soal -->
+  <footer class="py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold text-white">LokalCiparay — Direktori Bisnis Lokal & UMKM Bandung</p>
+      <p class="mb-0 small">@Copyright by 242011004_IHSAN_TIF RP 24 F</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS & Data UMKM -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/data.js"></script>
+  <script>
+    const container = document.getElementById('umkmContainer');
+    const searchInput = document.getElementById('searchInput');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    let kategoriAktif = 'Semua';
+
+    function renderUMKM() {
+      const keyword = searchInput.value.toLowerCase();
+      container.innerHTML = '';
+
+      const hasilFilter = dataUMKM.filter(item => {
+        const cocokKategori = kategoriAktif === 'Semua' || item.kategori === kategoriAktif;
+        const cocokPencarian =
+          item.nama.toLowerCase().includes(keyword) ||
+          item.kecamatan.toLowerCase().includes(keyword) ||
+          item.deskripsiSingkat.toLowerCase().includes(keyword);
+        return cocokKategori && cocokPencarian;
+      });
+
+      if (hasilFilter.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 text-center py-5">
+            <i class="bi bi-emoji-frown fs-1 text-muted"></i>
+            <p class="mt-2 text-muted">UMKM yang kamu cari tidak ditemukan. Coba kata kunci lain.</p>
+          </div>
+        `;
+        return;
+      }
+
+      hasilFilter.forEach(umkm => {
+        const badgeColor =
+          umkm.kategori === 'Kuliner' ? 'bg-warning text-dark' :
+          umkm.kategori === 'Jasa' ? 'bg-info text-dark' : 'bg-success';
+
+        container.innerHTML += `
+          <div class="col-md-6 col-lg-4">
+            <div class="card card-umkm shadow-sm h-100">
+              <img src="${umkm.gambar}" class="card-img-top" alt="${umkm.nama}">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge ${badgeColor}">${umkm.kategori}</span>
+                  <small class="text-muted"><i class="bi bi-geo-alt-fill text-danger"></i> ${umkm.kecamatan}</small>
+                </div>
+                <h5 class="card-title fw-bold mb-2">${umkm.nama}</h5>
+                <p class="card-text text-muted small flex-grow-1">${umkm.deskripsiSingkat}</p>
+                <div class="border-top pt-3 mt-2 d-flex justify-content-between align-items-center">
+                  <small class="text-muted"><i class="bi bi-clock"></i> ${umkm.jamBuka}</small>
+                  <a href="detail.html?id=${umkm.id}" class="btn btn-emerald btn-sm px-3">
+                    Lihat Detail <i class="bi bi-arrow-right ms-1"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    // Event listener pencarian
+    searchInput.addEventListener('input', renderUMKM);
+
+    // Event listener tombol filter kategori
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        kategoriAktif = btn.getAttribute('data-kategori');
+        renderUMKM();
+      });
+    });
+
+    // Tampilkan semua data saat halaman pertama kali dibuka
+    renderUMKM();
+  </script>
+</body>
+</html>

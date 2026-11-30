@@ -1,0 +1,42 @@
+[
+    {
+        "id": 1,
+        "nama": "Borondong & Keripik Kaca Teh Nining",
+        "kategori": "Kuliner",
+        "kecamatan": "Ciparay",
+        "alamat": "Jl. Raya Laswi No. 112, Pakutandang, Kec. Ciparay, Kab. Bandung",
+        "jamBuka": "08.00 - 21.00 WIB",
+        "kontak": "6281234567801",
+        "pemilik": "Nining Suryani",
+        "deskripsiSingkat": "Oleh-oleh khas Ciparay dengan resep tradisional renyah dan gurih sejak 2015.",
+        "deskripsiLengkap": "Menyediakan aneka camilan khas Sunda khususnya Borondong garing, keripik kaca pedas daun jeruk, dan rangginang ketan asli Ciparay.",
+        "layanan": [
+            "Borondong Ketan Manis",
+            "Keripik Kaca Daun Jeruk",
+            "Paket Oleh-Oleh Khas Bandung"
+        ],
+        "hargaMulai": "Rp 17.000",
+        "gambar": "https:\/\/images.unsplash.com\/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80",
+        "mapsLink": "https:\/\/maps.google.com\/?q=Ciparay+Bandung"
+    },
+    {
+        "id": 2,
+        "nama": "Bengkel & Servis Motor Kang Dadan",
+        "kategori": "Jasa",
+        "kecamatan": "Ciparay",
+        "alamat": "Jl. Moch. Ramdan No. 45, Sarimahi, Kec. Ciparay, Kab. Bandung",
+        "jamBuka": "07.30 - 17.30 WIB",
+        "kontak": "6281234567802",
+        "pemilik": "Dadan Hermawan",
+        "deskripsiSingkat": "Jasa servis ringan, ganti oli, tune-up injeksi, dan panggilan darurat area Ciparay.",
+        "deskripsiLengkap": "Melayani perawatan rutin semua jenis motor matic dan bebek serta servis panggilan ke rumah area Ciparay.",
+        "layanan": [
+            "Servis Rutin & Injeksi",
+            "Ganti Oli & Sparepart Original",
+            "Servis Panggilan Area Ciparay"
+        ],
+        "hargaMulai": "Rp 35.000",
+        "gambar": "https:\/\/images.unsplash.com\/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80",
+        "mapsLink": "https:\/\/maps.google.com\/?q=Ciparay+Bandung"
+    }
+]

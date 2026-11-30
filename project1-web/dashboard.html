@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Utama - LokalCiparay</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-emerald: #0f766e;
+      --dark-emerald: #115e59;
+      --bg-soft: #f8fafc;
+    }
+    body {
+      background-color: var(--bg-soft);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar-custom {
+      background-color: var(--primary-emerald);
+    }
+    .btn-emerald {
+      background-color: var(--primary-emerald);
+      color: white;
+      border: none;
+    }
+    .btn-emerald:hover {
+      background-color: var(--dark-emerald);
+      color: white;
+    }
+    main {
+      flex: 1;
+    }
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-shop-window fs-4 text-warning"></i>
+        <span>LokalCiparay</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="dashboard.html">Menu Utama</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html">Lihat Website Publik</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-3">
+          <span class="text-light small" id="userBadge">Halo, Pengguna</span>
+          <button type="button" id="logoutBtn" class="btn btn-outline-light btn-sm px-3">
+            <i class="bi bi-box-arrow-right me-1"></i>Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Konten Menu Utama -->
+  <main class="py-5">
+    <div class="container">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+          <span class="badge bg-success mb-2">Halaman Menu Utama (Terkonfirmasi Login)</span>
+          <h2 class="fw-bold mb-1" id="welcomeTitle">Selamat Datang</h2>
+          <p class="text-muted mb-0">Kelola data UMKM lokal kawasan Ciparay dan Bandung.</p>
+        </div>
+        <a href="index.html#katalog-umkm" class="btn btn-emerald px-4">
+          <i class="bi bi-eye me-1"></i>Lihat Katalog Utama
+        </a>
+      </div>
+
+      <!-- Ringkasan Statistik -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm rounded-3 p-3 bg-white">
+            <small class="text-muted">Total UMKM Terdata</small>
+            <h3 class="fw-bold text-success mb-0 mt-1" id="totalUmkmStat">0</h3>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm rounded-3 p-3 bg-white">
+            <small class="text-muted">Wilayah Cakupan</small>
+            <h5 class="fw-bold mb-0 mt-2">Ciparay & Kab. Bandung</h5>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm rounded-3 p-3 bg-white">
+            <small class="text-muted">Status Sesi</small>
+            <h5 class="fw-bold text-primary mb-0 mt-2"><i class="bi bi-shield-check me-1"></i>Aktif</h5>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabel Data UMKM -->
+      <div class="card border-0 shadow-sm rounded-4 bg-white">
+        <div class="card-header bg-white border-bottom py-3 px-4">
+          <h5 class="fw-bold mb-0">Daftar UMKM Terdaftar</h5>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th class="ps-4">No</th>
+                <th>Nama Usaha</th>
+                <th>Kategori</th>
+                <th>Kecamatan</th>
+                <th>Jam Buka</th>
+                <th class="text-end pe-4">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="dashboardTableBody">
+              <!-- Diisi oleh JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Wajib Sesuai Format Soal -->
+  <footer class="py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold text-white">LokalCiparay — Direktori Bisnis Lokal & UMKM Bandung</p>
+      <p class="mb-0 small">@Copyright by 242011004_IHSAN_TIF RP 24 F</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/data.js"></script>
+  <script>
+    const isLoggedIn = localStorage.getItem('isLoggedIn');
+    const loggedInUser = localStorage.getItem('loggedInUser') || 'Pengguna';
+
+    // Percabangan IF: cek apakah sudah login
+    if (isLoggedIn !== 'true') {
+      window.location.href = 'login.html';
+    }
+
+    document.getElementById('userBadge').textContent = `Halo, ${loggedInUser}`;
+    document.getElementById('welcomeTitle').textContent = `Selamat Datang, ${loggedInUser}!`;
+    document.getElementById('totalUmkmStat').textContent = dataUMKM.length;
+
+    const tableBody = document.getElementById('dashboardTableBody');
+    dataUMKM.forEach((umkm, index) => {
+      tableBody.innerHTML += `
+        <tr>
+          <td class="ps-4">${index + 1}</td>
+          <td class="fw-semibold">${umkm.nama}</td>
+          <td><span class="badge bg-secondary">${umkm.kategori}</span></td>
+          <td>${umkm.kecamatan}</td>
+          <td>${umkm.jamBuka}</td>
+          <td class="text-end pe-4">
+            <a href="detail.html?id=${umkm.id}" class="btn btn-sm btn-outline-success">Detail</a>
+          </td>
+        </tr>
+      `;
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', function () {
+      localStorage.removeItem('isLoggedIn');
+      localStorage.removeItem('loggedInUser');
+      localStorage.removeItem('loggedInEmail');
+      window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

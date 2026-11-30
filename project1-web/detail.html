@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail UMKM - LokalCiparay</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-emerald: #0f766e;
+      --dark-emerald: #115e59;
+      --bg-soft: #f8fafc;
+    }
+    body {
+      background-color: var(--bg-soft);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    .navbar-custom {
+      background-color: var(--primary-emerald);
+    }
+    .detail-img {
+      width: 100%;
+      max-height: 380px;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+    .btn-emerald {
+      background-color: var(--primary-emerald);
+      color: white;
+      border: none;
+    }
+    .btn-emerald:hover {
+      background-color: var(--dark-emerald);
+      color: white;
+    }
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-shop-window fs-4 text-warning"></i>
+        <span>LokalCiparay</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html">Beranda</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#katalog-umkm">Direktori UMKM</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#tentang-kami">Tentang Kami</a>
+          </li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-light btn-sm px-3">Masuk</a>
+          <a href="register.html" class="btn btn-warning btn-sm fw-semibold px-3">Daftar UMKM</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Konten Detail -->
+  <main class="py-5">
+    <div class="container">
+      <div class="mb-4">
+        <a href="index.html" class="btn btn-outline-secondary btn-sm">
+          <i class="bi bi-arrow-left me-1"></i> Kembali ke Halaman Utama
+        </a>
+      </div>
+
+      <div id="detailContent">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Wajib Sesuai Format Soal -->
+  <footer class="py-4 mt-5">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold text-white">LokalCiparay — Direktori Bisnis Lokal & UMKM Bandung</p>
+      <p class="mb-0 small">@Copyright by 242011004_IHSAN_TIF RP 24 F</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS & Data UMKM -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/data.js"></script>
+  <script>
+    const detailContainer = document.getElementById('detailContent');
+    const urlParams = new URLSearchParams(window.location.search);
+    const umkmId = parseInt(urlParams.get('id'));
+
+    const umkm = dataUMKM.find(item => item.id === umkmId);
+
+    if (!umkm) {
+      detailContainer.innerHTML = `
+        <div class="card border-0 shadow-sm p-5 text-center rounded-4">
+          <i class="bi bi-exclamation-circle fs-1 text-warning mb-3"></i>
+          <h3 class="fw-bold">Data UMKM Tidak Ditemukan</h3>
+          <p class="text-muted">Silakan pilih salah satu UMKM dari halaman utama untuk melihat detail informasinya.</p>
+          <div class="mt-3">
+            <a href="index.html" class="btn btn-emerald px-4">Kembali ke Beranda</a>
+          </div>
+        </div>
+      `;
+    } else {
+      const daftarLayananHTML = umkm.layanan
+        .map(item => `<li class="list-group-item border-0 px-0 py-1"><i class="bi bi-check-circle-fill text-success me-2"></i>${item}</li>`)
+        .join('');
+
+      const pesanWA = encodeURIComponent(`Halo ${umkm.pemilik}, saya menemukan usaha *${umkm.nama}* di LokalCiparay dan ingin menanyakan informasi lebih lanjut.`);
+
+      detailContainer.innerHTML = `
+        <div class="row g-4">
+          <!-- Kolom Kiri: Gambar & Deskripsi -->
+          <div class="col-lg-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+              <img src="${umkm.gambar}" alt="${umkm.nama}" class="detail-img mb-4">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                <span class="badge bg-success px-3 py-2">${umkm.kategori}</span>
+                <span class="badge bg-light text-dark border px-3 py-2">
+                  <i class="bi bi-geo-alt-fill text-danger me-1"></i>Kecamatan ${umkm.kecamatan}
+                </span>
+              </div>
+              <h1 class="fw-bold mb-2">${umkm.nama}</h1>
+              <p class="text-muted mb-4">Dikelola oleh: <strong>${umkm.pemilik}</strong></p>
+
+              <h5 class="fw-bold mb-2">Tentang Usaha</h5>
+              <p class="text-secondary lh-lg mb-4">${umkm.deskripsiLengkap}</p>
+
+              <h5 class="fw-bold mb-2">Layanan & Produk Unggulan</h5>
+              <ul class="list-group list-group-flush mb-2">
+                ${daftarLayananHTML}
+              </ul>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Lokasi, Jam Buka & Kontak -->
+          <div class="col-lg-5">
+            <div class="card border-0 shadow-sm rounded-4 p-4 bg-white mb-4">
+              <h5 class="fw-bold mb-3">Informasi Kontak & Lokasi</h5>
+
+              <div class="mb-3">
+                <small class="text-muted d-block">Kisaran Harga Mulai</small>
+                <span class="fs-5 fw-bold text-success">${umkm.hargaMulai}</span>
+              </div>
+
+              <div class="mb-3">
+                <small class="text-muted d-block"><i class="bi bi-clock me-1"></i>Jam Operasional</small>
+                <span class="fw-semibold">${umkm.jamBuka}</span>
+              </div>
+
+              <div class="mb-4">
+                <small class="text-muted d-block"><i class="bi bi-pin-map-fill text-danger me-1"></i>Alamat Lengkap</small>
+                <span class="fw-semibold">${umkm.alamat}</span>
+              </div>
+
+              <div class="d-grid gap-2">
+                <a href="https://wa.me/${umkm.kontak}?text=${pesanWA}" target="_blank" class="btn btn-success btn-lg fw-semibold">
+                  <i class="bi bi-whatsapp me-2"></i>Hubungi via WhatsApp
+                </a>
+                <a href="${umkm.mapsLink}" target="_blank" class="btn btn-outline-secondary">
+                  <i class="bi bi-map me-2"></i>Lihat Lokasi di Google Maps
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi Mitra UMKM - LokalCiparay</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-emerald: #0f766e;
+      --dark-emerald: #115e59;
+      --bg-soft: #f8fafc;
+    }
+    body {
+      background-color: var(--bg-soft);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar-custom {
+      background-color: var(--primary-emerald);
+    }
+    .btn-emerald {
+      background-color: var(--primary-emerald);
+      color: white;
+      border: none;
+    }
+    .btn-emerald:hover {
+      background-color: var(--dark-emerald);
+      color: white;
+    }
+    main {
+      flex: 1;
+    }
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-shop-window fs-4 text-warning"></i>
+        <span>LokalCiparay</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#katalog-umkm">Direktori UMKM</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#tentang-kami">Tentang Kami</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-outline-light btn-sm px-3">Masuk</a>
+          <a href="register.html" class="btn btn-warning btn-sm fw-semibold px-3">Daftar UMKM</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Form Registrasi -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-7 col-lg-6">
+          <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <div class="text-center mb-4">
+              <i class="bi bi-shop fs-1 text-success"></i>
+              <h3 class="fw-bold mt-2 mb-1">Registrasi Akun & Mitra UMKM</h3>
+              <p class="text-muted small mb-0">Daftarkan akun untuk mengelola usaha di kawasan Ciparay & Bandung</p>
+            </div>
+
+            <div id="alertBox"></div>
+
+            <form id="registerForm" novalidate>
+              <div class="mb-3">
+                <label for="namaLengkap" class="form-label fw-semibold">Nama Lengkap / Pemilik Usaha</label>
+                <input type="text" class="form-control" id="namaLengkap" placeholder="Contoh: Ihsan Pratama">
+              </div>
+              <div class="mb-3">
+                <label for="namaUsaha" class="form-label fw-semibold">Nama Usaha / UMKM</label>
+                <input type="text" class="form-control" id="namaUsaha" placeholder="Contoh: Warung Kopi Ciparay">
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="kategoriUsaha" class="form-label fw-semibold">Kategori</label>
+                  <select class="form-select" id="kategoriUsaha">
+                    <option value="">-- Pilih Kategori --</option>
+                    <option value="Kuliner">Kuliner</option>
+                    <option value="Jasa">Jasa</option>
+                    <option value="Toko Lokal">Toko Lokal</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="kecamatanUsaha" class="form-label fw-semibold">Kecamatan</label>
+                  <input type="text" class="form-control" id="kecamatanUsaha" placeholder="Contoh: Ciparay">
+                </div>
+              </div>
+              <div class="mb-3">
+                <label for="emailReg" class="form-label fw-semibold">Email</label>
+                <input type="email" class="form-control" id="emailReg" placeholder="nama@email.com">
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label for="passwordReg" class="form-label fw-semibold">Password</label>
+                  <input type="password" class="form-control" id="passwordReg" placeholder="Minimal 6 karakter">
+                </div>
+                <div class="col-md-6">
+                  <label for="konfirmasiPassword" class="form-label fw-semibold">Konfirmasi Password</label>
+                  <input type="password" class="form-control" id="konfirmasiPassword" placeholder="Ulangi password">
+                </div>
+              </div>
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-emerald btn-lg fw-semibold">
+                  Daftar Akun <i class="bi bi-check2-circle ms-1"></i>
+                </button>
+              </div>
+            </form>
+
+            <p class="text-center text-muted small mt-3 mb-0">
+              Sudah punya akun? <a href="login.html" class="fw-semibold text-decoration-none text-success">Login di sini</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Wajib Sesuai Format Soal -->
+  <footer class="py-4">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold text-white">LokalCiparay — Direktori Bisnis Lokal & UMKM Bandung</p>
+      <p class="mb-0 small">@Copyright by 242011004_IHSAN_TIF RP 24 F</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const registerForm = document.getElementById('registerForm');
+    const alertBox = document.getElementById('alertBox');
+
+    function tampilkanAlert(pesan, tipe = 'danger') {
+      alertBox.innerHTML = `
+        <div class="alert alert-${tipe} alert-dismissible fade show py-2 small" role="alert">
+          ${pesan}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+    }
+
+    registerForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const nama = document.getElementById('namaLengkap').value.trim();
+      const usaha = document.getElementById('namaUsaha').value.trim();
+      const kategori = document.getElementById('kategoriUsaha').value;
+      const kecamatan = document.getElementById('kecamatanUsaha').value.trim();
+      const email = document.getElementById('emailReg').value.trim();
+      const password = document.getElementById('passwordReg').value.trim();
+      const konfirmasi = document.getElementById('konfirmasiPassword').value.trim();
+
+      if (!nama || !usaha || !kategori || !kecamatan || !email || !password || !konfirmasi) {
+        tampilkanAlert('Semua kolom registrasi wajib dilengkapi.', 'warning');
+        return;
+      }
+
+      if (password.length < 6) {
+        tampilkanAlert('Password minimal 6 karakter.');
+        return;
+      }
+
+      if (password !== konfirmasi) {
+        tampilkanAlert('Konfirmasi password tidak cocok dengan password.');
+        return;
+      }
+
+      const dataAkun = { nama, usaha, kategori, kecamatan, email, password };
+      localStorage.setItem('userTerdaftar', JSON.stringify(dataAkun));
+
+      tampilkanAlert('Registrasi berhasil! Mengalihkan ke halaman Login...', 'success');
+      setTimeout(() => {
+        window.location.href = 'login.html';
+      }, 900);
+    });
+  </script>
+</body>
+</html>

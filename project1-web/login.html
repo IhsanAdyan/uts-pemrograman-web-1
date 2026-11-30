@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Mitra & Admin - LokalCiparay</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary-emerald: #0f766e;
+      --dark-emerald: #115e59;
+      --bg-soft: #f8fafc;
+    }
+    body {
+      background-color: var(--bg-soft);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .navbar-custom {
+      background-color: var(--primary-emerald);
+    }
+    .btn-emerald {
+      background-color: var(--primary-emerald);
+      color: white;
+      border: none;
+    }
+    .btn-emerald:hover {
+      background-color: var(--dark-emerald);
+      color: white;
+    }
+    main {
+      flex: 1;
+    }
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-shop-window fs-4 text-warning"></i>
+        <span>LokalCiparay</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#katalog-umkm">Direktori UMKM</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#tentang-kami">Tentang Kami</a></li>
+        </ul>
+        <div class="d-flex gap-2">
+          <a href="login.html" class="btn btn-light btn-sm fw-semibold px-3">Masuk</a>
+          <a href="register.html" class="btn btn-warning btn-sm fw-semibold px-3">Daftar UMKM</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Form Login -->
+  <main class="py-5 d-flex align-items-center">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 p-4 bg-white">
+            <div class="text-center mb-4">
+              <i class="bi bi-person-circle fs-1 text-success"></i>
+              <h3 class="fw-bold mt-2 mb-1">Masuk ke LokalCiparay</h3>
+              <p class="text-muted small mb-0">Kelola profil usaha dan data UMKM Ciparay & Bandung</p>
+            </div>
+
+            <div id="alertBox"></div>
+
+            <form id="loginForm" novalidate>
+              <div class="mb-3">
+                <label for="emailInput" class="form-label fw-semibold">Email</label>
+                <input type="email" class="form-control" id="emailInput" placeholder="contoh: admin@lokalciparay.id">
+              </div>
+              <div class="mb-3">
+                <label for="passwordInput" class="form-label fw-semibold">Password</label>
+                <input type="password" class="form-control" id="passwordInput" placeholder="Masukkan password">
+              </div>
+              <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-emerald btn-lg fw-semibold">
+                  Masuk Sekarang <i class="bi bi-box-arrow-in-right ms-1"></i>
+                </button>
+              </div>
+            </form>
+
+            <div class="alert alert-light border mt-4 mb-0 small">
+              <strong>Akun Uji Coba:</strong><br>
+              Email: <code>admin@lokalciparay.id</code><br>
+              Password: <code>ciparay123</code>
+            </div>
+
+            <p class="text-center text-muted small mt-3 mb-0">
+              Belum punya akun? <a href="register.html" class="fw-semibold text-decoration-none text-success">Daftar di sini</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer Wajib Sesuai Format Soal -->
+  <footer class="py-4">
+    <div class="container text-center">
+      <p class="mb-1 fw-semibold text-white">LokalCiparay — Direktori Bisnis Lokal & UMKM Bandung</p>
+      <p class="mb-0 small">@Copyright by 242011004_IHSAN_TIF RP 24 F</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const loginForm = document.getElementById('loginForm');
+    const alertBox = document.getElementById('alertBox');
+
+    function tampilkanAlert(pesan, tipe = 'danger') {
+      alertBox.innerHTML = `
+        <div class="alert alert-${tipe} alert-dismissible fade show py-2 small" role="alert">
+          ${pesan}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+    }
+
+    loginForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const email = document.getElementById('emailInput').value.trim();
+      const password = document.getElementById('passwordInput').value.trim();
+
+      // Validasi percabangan IF: cek input kosong
+      if (email === '' || password === '') {
+        tampilkanAlert('Email dan password wajib diisi terlebih dahulu.', 'warning');
+        return;
+      }
+
+      // Ambil data akun terdaftar dari localStorage (jika ada)
+      const akunTerdaftar = JSON.parse(localStorage.getItem('userTerdaftar')) || null;
+
+      let loginBerhasil = false;
+      let namaPengguna = 'Admin LokalCiparay';
+
+      // Validasi percabangan IF: cek akun default atau akun hasil registrasi
+      if (email === 'admin@lokalciparay.id' && password === 'ciparay123') {
+        loginBerhasil = true;
+        namaPengguna = 'Admin LokalCiparay';
+      } else if (akunTerdaftar && email === akunTerdaftar.email && password === akunTerdaftar.password) {
+        loginBerhasil = true;
+        namaPengguna = akunTerdaftar.nama;
+      }
+
+      // Percabangan IF: arahkan ke Halaman Menu Utama jika sesuai
+      if (loginBerhasil) {
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('loggedInUser', namaPengguna);
+        localStorage.setItem('loggedInEmail', email);
+
+        tampilkanAlert('Login berhasil! Mengalihkan ke Halaman Menu Utama...', 'success');
+        setTimeout(() => {
+          window.location.href = 'dashboard.html';
+        }, 700);
+      } else {
+        tampilkanAlert('Email atau password tidak sesuai. Silakan coba lagi.');
+      }
+    });
+  </script>
+</body>
+</html>
