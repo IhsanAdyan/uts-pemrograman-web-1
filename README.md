@@ -10,6 +10,23 @@
 - `project2-api/` — CRUD REST API berbasis PHP dan JSON (`api.php` dan `umkm_data.json`).
 - `dokumentasi-project2/` — Dokumentasi tangkapan layar pengujian CRUD API di Bruno.
 
+## Dokumentasi Project 1 (Tampilan Website UMKM)
+
+### Halaman Utama
+![Halaman Utama](dokumentasi-project1/index-web.png)
+
+### Halaman Detail UMKM
+![Halaman Detail UMKM](dokumentasi-project1/detail-web.png)
+
+### Halaman Login
+![Halaman Login](dokumentasi-project1/login-web.png)
+
+### Halaman Registrasi
+![Halaman Registrasi](dokumentasi-project1/register-web.png)
+
+### Halaman Dashboard
+![Halaman Dashboard](dokumentasi-project1/dashboard-web.png)
+
 ## Dokumentasi Project 2 (Uji CRUD API di Bruno)
 
 ### GET UMKM
